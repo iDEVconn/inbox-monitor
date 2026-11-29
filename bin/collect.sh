@@ -53,6 +53,7 @@ OUT="$(cd "$ROOT" && im_timeout 300 claude -p "$PROMPT" \
 JSON="$(printf '%s\n' "$OUT" | sed -e '/^```/d')"
 printf '%s' "$JSON" | jq -e 'type=="array"' >/dev/null || { echo "collect: bad JSON" >&2; exit 1; }
 
+TOTAL="$(jq 'length' <<<"$JSON")"
 COUNT=0
 while IFS= read -r item; do
   id="$(jq -r '.id' <<<"$item")"
@@ -63,7 +64,7 @@ while IFS= read -r item; do
   if [[ "$(jq -r '.urgency' <<<"$item")" == "high" ]]; then
     im_notify "Inbox: $(jq -r '.ref' <<<"$item")" "$(jq -r '.from + ": " + .gist' <<<"$item")"
   fi
-done < <(jq -c '.[]' <<<"$JSON")
+done < <(jq -c -L "$ROOT/bin" 'include "sanitize"; .[] | normalize' <<<"$JSON")
 
 echo "$NOW" > "$SINCE_FILE"
-echo "collect: $COUNT new item(s)"
+echo "collect: $COUNT new item(s) (of $TOTAL returned; invalid items dropped by sanitize.jq)"

@@ -35,3 +35,7 @@ Read-only monitor of Slack mentions/DMs and Jira items that concern one person, 
 - Uninstall (Linux): `systemctl --user disable --now inbox-monitor.timer`.
 - Uninstall (macOS): `launchctl bootout gui/$(id -u)/com.inbox-monitor.collect && rm ~/Library/LaunchAgents/com.inbox-monitor.collect.plist`.
 - Then remove the hook entry from `~/.claude/settings.json`.
+
+## Security
+
+Slack/Jira text is untrusted. `bin/sanitize.jq` validates every item before it is saved (id pattern, `source`/`urgency` enums, https URLs only on `*.slack.com` / `*.atlassian.net`) and strips control characters, `<`/`>` and extra whitespace with length caps. `show-hook.sh` sanitizes again and prints items inside a delimited block marked as data-only. This reduces, but cannot fully remove, prompt-injection risk from free text in a session context.
