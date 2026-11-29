@@ -12,6 +12,16 @@ mkdir -p "$STATE"
 # shellcheck disable=SC1091
 source "$ROOT/config.env" 2>/dev/null || { echo "collect: missing config.env (copy config.env.example)" >&2; exit 1; }
 : "${NAME:?}" "${SLACK_ID:?}" "${JIRA_ACCOUNT:?}" "${CLOUD_ID:?}"
+
+# Work window: skip runs outside WORKDAYS (ISO 1=Mon..7=Sun) / WORK_HOURS (start inclusive, end exclusive).
+# Set INBOX_FORCE=1 to run anyway.
+WORKDAYS="${WORKDAYS:-1 2 3 4 5 6 7}"
+WORK_HOURS="${WORK_HOURS:-0-24}"
+if [[ "${INBOX_FORCE:-0}" != "1" ]]; then
+  _dow="$(date +%u)"; _hour="$((10#$(date +%H)))"
+  [[ " $WORKDAYS " == *" $_dow "* ]] || exit 0
+  (( _hour >= ${WORK_HOURS%-*} && _hour < ${WORK_HOURS#*-} )) || exit 0
+fi
 touch "$STATE/seen.txt" "$STATE/pending.jsonl"
 
 im_lock "$STATE/collect.lock.d" || exit 0

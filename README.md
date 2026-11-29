@@ -22,6 +22,7 @@ Read-only monitor of Slack mentions/DMs and Jira items that concern one person, 
    - `SLACK_ID`: Slack profile -> More -> Copy member ID.
    - `JIRA_ACCOUNT`: ask Claude Code to run `atlassianUserInfo`, or take it from your Jira profile URL.
    - `CLOUD_ID`: your Jira site, e.g. `yourorg.atlassian.net`.
+   - `WORKDAYS` / `WORK_HOURS` (optional): `collect.sh` skips runs outside this window. ISO weekdays, 1=Mon..7=Sun (Israel: `"7 1 2 3 4"`); hours are local, start inclusive, end exclusive. Default: always. `INBOX_FORCE=1 bin/collect.sh` bypasses it.
 2. In Claude Code run `/mcp` and authorize Slack and Atlassian.
 3. Run `bin/collect.sh` once by hand and check `state/pending.jsonl`. A `jira-auth-required` item means the Atlassian connector needs a new sign-in.
 4. `bin/install.sh` adds the hook to `~/.claude/settings.json` (backup kept) and enables the scheduler (systemd user timer on Linux, launchd agent on macOS). Flags: `--no-hook`, `--no-timer`.
