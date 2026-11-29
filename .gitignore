@@ -1,2 +1,5 @@
 state/
 config.env
+.claude-flow/
+.swarm/
+.remember/
