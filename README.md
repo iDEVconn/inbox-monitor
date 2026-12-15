@@ -1,6 +1,6 @@
 # inbox-monitor
 
-Read-only monitor of Slack mentions/DMs and Jira items that concern one person, surfaced inside any Claude Code session.
+Read-only monitor of Slack and Teams mentions/DMs and Jira items that concern one person, surfaced inside any Claude Code session.
 
 - `bin/collect.sh` runs headless `claude -p` with a read-only tool allowlist (`prompts/collect.md`), dedupes by id (`state/seen.txt`) and appends to `state/pending.jsonl`. High-urgency items also fire `notify-send`.
 - `bin/show-hook.sh` is a `UserPromptSubmit` hook: prints unshown items into the session context, marks them shown, silent when empty.
@@ -13,6 +13,7 @@ Read-only monitor of Slack mentions/DMs and Jira items that concern one person, 
 - Timeout: `timeout`, `gtimeout` or `perl` (perl ships with macOS, nothing to install).
 - Notifications (optional): `notify-send` on Linux, `osascript` on macOS (built in).
 - macOS: `brew install jq` is the only extra package.
+- Optional Teams: authorize the claude.ai Microsoft 365 connector (`/mcp`) and set `TEAMS_UPN` in `config.env`. Only `chat_message_search` is allowed (read-only).
 - Claude Code needs the `slack` and `atlassian` plugins (MCP servers `plugin_slack_slack`, `plugin_atlassian_atlassian`) authorized under your own account.
   If your servers are named differently, edit the `ALLOWED` list in `bin/collect.sh`.
 
@@ -39,4 +40,4 @@ Read-only monitor of Slack mentions/DMs and Jira items that concern one person, 
 
 ## Security
 
-Slack/Jira text is untrusted. `bin/sanitize.jq` validates every item before it is saved (id pattern, `source`/`urgency` enums, https URLs only on `*.slack.com` / `*.atlassian.net`) and strips control characters, `<`/`>` and extra whitespace with length caps. `show-hook.sh` sanitizes again and prints items inside a delimited block marked as data-only. This reduces, but cannot fully remove, prompt-injection risk from free text in a session context.
+Slack/Jira/Teams text is untrusted. `bin/sanitize.jq` validates every item before it is saved (id pattern, `source`/`urgency` enums, https URLs only on `*.slack.com` / `*.atlassian.net` / `teams.microsoft.com`) and strips control characters, `<`/`>` and extra whitespace with length caps. `show-hook.sh` sanitizes again and prints items inside a delimited block marked as data-only. This reduces, but cannot fully remove, prompt-injection risk from free text in a session context.

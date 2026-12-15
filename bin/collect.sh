@@ -41,9 +41,10 @@ PROMPT="${PROMPT//\{\{NAME\}\}/$NAME}"
 PROMPT="${PROMPT//\{\{SLACK_ID\}\}/$SLACK_ID}"
 PROMPT="${PROMPT//\{\{JIRA_ACCOUNT\}\}/$JIRA_ACCOUNT}"
 PROMPT="${PROMPT//\{\{CLOUD_ID\}\}/$CLOUD_ID}"
+PROMPT="${PROMPT//\{\{TEAMS_UPN\}\}/${TEAMS_UPN:-}}"
 PROMPT="${PROMPT//\{\{SEEN\}\}/$SEEN}"
 
-# Read-only allowlist: ToolSearch + Slack/Jira read/search tools. No send/edit/transition tools.
+# Read-only allowlist: ToolSearch + Slack/Jira/Teams read/search tools. No send/edit/transition tools.
 ALLOWED="ToolSearch,\
 mcp__plugin_slack_slack__slack_search_public_and_private,\
 mcp__plugin_slack_slack__slack_search_public,\
@@ -52,7 +53,8 @@ mcp__plugin_slack_slack__slack_read_thread,\
 mcp__plugin_slack_slack__slack_search_users,\
 mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql,\
 mcp__plugin_atlassian_atlassian__getJiraIssue,\
-mcp__plugin_atlassian_atlassian__listJiraIssueComments"
+mcp__plugin_atlassian_atlassian__listJiraIssueComments,\
+mcp__claude_ai_Microsoft_365__chat_message_search"
 
 OUT="$(cd "$ROOT" && im_timeout 300 claude -p "$PROMPT" \
   --allowedTools "$ALLOWED" --permission-mode dontAsk \
