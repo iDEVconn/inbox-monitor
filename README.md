@@ -14,7 +14,7 @@ Read-only monitor of Slack and Teams mentions/DMs and Jira items that concern on
 - Notifications (optional): `notify-send` on Linux, `osascript` on macOS (built in).
 - macOS: `brew install jq` is the only extra package.
 - Optional Teams: authorize the claude.ai Microsoft 365 connector (`/mcp`) and set `TEAMS_UPN` in `config.env`. Only `chat_message_search` is allowed (read-only).
-- Claude Code needs the `slack` and `atlassian` plugins (MCP servers `plugin_slack_slack`, `plugin_atlassian_atlassian`) authorized under your own account.
+- Claude Code needs the `slack` and `atlassian` plugins (MCP servers `plugin_slack_slack`, `plugin_atlassian_atlassian`) authorized under your own account. If a claude.ai Atlassian connector is also connected, Claude Code may load it instead of the plugin (`mcp__claude_ai_Atlassian_MCP__*`); `bin/collect.sh` allows both.
   If your servers are named differently, edit the `ALLOWED` list in `bin/collect.sh`.
 
 ## Setup

@@ -54,6 +54,9 @@ mcp__plugin_slack_slack__slack_search_users,\
 mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql,\
 mcp__plugin_atlassian_atlassian__getJiraIssue,\
 mcp__plugin_atlassian_atlassian__listJiraIssueComments,\
+mcp__claude_ai_Atlassian_MCP__searchJiraIssuesUsingJql,\
+mcp__claude_ai_Atlassian_MCP__getJiraIssue,\
+mcp__claude_ai_Atlassian_MCP__listJiraIssueComments,\
 mcp__claude_ai_Microsoft_365__chat_message_search"
 
 OUT="$(cd "$ROOT" && im_timeout 300 claude -p "$PROMPT" \
